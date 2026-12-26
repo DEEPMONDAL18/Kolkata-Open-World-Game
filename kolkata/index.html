@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18262c">
+  <link rel="icon" href="data:,">
+  <title>Park Street · Kolkata</title>
+</head>
+<body>
+  <main id="game" aria-label="Kolkata open world"></main>
+  <div id="load"><strong>কলকাতা</strong><span>Opening Park Street…</span></div>
+  <div id="dive" hidden></div>
+  <section id="meal" role="dialog" aria-labelledby="menu-title" hidden>
+    <small>TABLE SERVICE &nbsp; / &nbsp; PARK STREET</small>
+    <h2 id="menu-title"></h2>
+    <p id="menu-credit"></p>
+    <button id="dish-0"></button>
+    <button id="dish-1"></button>
+    <button id="dish-2"></button>
+    <button id="meal-cancel">X &nbsp; Leave the table</button>
+  </section>
+  <section id="deal" role="dialog" aria-modal="true" aria-labelledby="deal-name" hidden>
+    <div class="deal-card">
+      <small>AFTER HOURS &nbsp; / &nbsp; PARK STREET</small>
+      <h2 id="deal-name">Raj <span>Mafia boss</span></h2>
+      <p id="deal-line"></p>
+      <div class="goods">
+        <svg viewBox="0 0 92 64" width="72" fill="currentColor" aria-hidden="true">
+          <path d="M6 9h7V5h6v4h58V6h5v3h4v15H41l-3 9q-2 5-7 5h-5l-5 19H4l8-31-6-3zM30 26l-3 9h5l3-2 3-7z" fill-rule="evenodd"/>
+          <path d="M9 20h77M15 12l-2 6m7-6-2 6m7-6-2 6" stroke="#281a25" stroke-width="2"/>
+        </svg>
+        <div><b id="deal-item"></b><span id="deal-count"></span></div>
+        <strong id="deal-cost"></strong>
+      </div>
+      <p id="deal-funds"></p>
+      <button id="expose" hidden><kbd>I</kbd> Refuse Raj’s bribe and send the evidence</button>
+      <div class="deal-buttons"><button id="deal-buy"><kbd>Enter</kbd> Buy</button>
+      <button id="deal-leave"><kbd>X</kbd> Leave</button></div>
+    </div>
+  </section>
+  <section id="club-choice" role="dialog" aria-modal="true" aria-labelledby="club-question" hidden>
+    <small>AFTER HOURS &nbsp; / &nbsp; MIRA, 26</small>
+    <h2 id="club-question">“I’d like to be intimate with you. Do you want that too?”</h2>
+    <p>Both characters are adults. The scene fades to black. You can cancel with X.</p>
+    <div><button id="club-yes"><kbd>Enter</kbd> Yes, I want to</button>
+      <button id="club-no"><kbd>X</kbd> No thanks</button></div>
+  </section>
+  <section id="invite" role="dialog" aria-modal="true" aria-labelledby="question" hidden>
+    <small id="who"></small>
+    <h2 id="question"></h2>
+    <p>Both characters are adults. The scene fades to black. You can cancel with X.</p>
+    <div><button id="accept"><kbd>Enter</kbd> Yes, I want to</button><button id="decline"><kbd>X</kbd> No thanks</button></div>
+  </section>
+  <div id="late" hidden>A little later…</div>
+  <div id="club-fade" role="status" hidden>A little later…</div>
+  <button id="lookout" hidden><strong id="view-name"></strong><span>Drag to explore</span><span><kbd>O</kbd> Return</span></button>
+  <div id="hud" hidden>
+    <div id="nav">
+      <button id="places" aria-label="Visit a landmark" aria-controls="destinations" aria-expanded="false">
+        <svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" d="M12 1a10 10 0 0 0-10 10q0 6 10 16 10-10 10-16A10 10 0 0 0 12 1m0 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10" fill-rule="evenodd"/></svg>
+        <span id="location"><small>KOLKATA <b>কলকাতা</b></small><strong id="road">Park Street</strong></span>
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 6 5 5 5-5"/></svg>
+      </button>
+      <section id="destinations" hidden class="panel"><h2>Visit a landmark</h2></section>
+    </div>
+    <div id="heading"><span></span><strong id="dir">SE</strong><span></span></div>
+    <div id="right">
+      <div class="tools">
+        <button id="weather" title="Weather preview (P)">Weather</button><span id="clock"></span>
+        <span class="stat"><i></i><strong id="fps">–</strong> FPS</span>
+        <button id="gear" aria-label="Graphics and controls" aria-controls="settings" aria-expanded="false" title="Graphics and controls (G)">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M2 5h4m5 0h11M2 12h11m5 0h4M2 19h3m5 0h12"/>
+            <circle cx="8.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="7.5" cy="19" r="2.5"/>
+          </svg>
+        </button>
+      </div>
+      <section id="settings" class="panel" hidden>
+        <h2>Graphics</h2>
+        <div id="quality"><button>Low</button><button>Medium</button><button>High</button></div>
+        <p>Choose Low for cooler play. High adds a film effect and sharper reflections. <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather by Open-Meteo</a></p>
+        <h2>Controls</h2>
+        <dl>
+          <dt>Pause, map &amp; jobs</dt><dd>K / Esc</dd>
+          <dt>Radio / mute all</dt><dd>N / U</dd>
+          <dt>Walk</dt><dd>W A S D</dd>
+          <dt>Run</dt><dd>Hold Shift</dd>
+          <dt>Jump</dt><dd>Space</dd>
+          <dt>Look around</dt><dd>Drag or arrow keys</dd>
+          <dt>Portrait camera</dt><dd>C</dd>
+          <dt>Interact / enter / leave</dt><dd>F</dd>
+          <dt>Meet host / sit / eat / pay</dt><dd>F</dd>
+          <dt>Order / cancel before eating</dt><dd>1–3 / X</dd>
+          <dt>After Hours · 24/7</dt><dd>L, walk up, F</dd>
+          <dt>Dance / stop</dt><dd>F on the floor</dd>
+          <dt>Ask for private time</dt><dd>I during duet</dd>
+          <dt>Decline or cancel</dt><dd>X / Esc</dd>
+          <dt>Park Street / Memorial colonies</dt><dd>[ / ]</dd>
+          <dt>Shop / collect evidence</dt><dd>F</dd>
+          <dt>Expose Raj at his booth</dt><dd>I</dd>
+          <dt>Velvet Lane · 21+</dt><dd>X</dd>
+          <dt>Meet Raj at After Hours</dt><dd>W+D, F</dd>
+          <dt>Buy pistol / ammo</dt><dd>Enter</dd>
+          <dt>Draw / holster outside</dt><dd>Z</dd>
+          <dt>Fire / close attack</dt><dd>J</dd>
+          <dt>Park Street Metro</dt><dd>M</dd>
+          <dt>Dive in a pond</dt><dd>Hold Q</dd>
+          <dt>Enter / exit vehicle</dt><dd>E</dd>
+          <dt>Switch vehicle</dt><dd>V</dd>
+          <dt>Drive / brake / horn</dt><dd>WASD / Space / B</dd>
+          <dt>Maidan tram</dt><dd>Y then E</dd>
+          <dt>Change weather</dt><dd>P</dd>
+          <dt>Change time</dt><dd>T</dd>
+          <dt>Zoom</dt><dd>Scroll</dd>
+          <dt>Landmark view</dt><dd>O at 1 or 7</dd>
+          <dt>Visit a place</dt><dd>1 – 9, 0</dd>
+          <dt>Return to start</dt><dd>R</dd>
+          <dt>Show or hide tips</dt><dd>H</dd>
+        </dl>
+      </section>
+    </div>
+    <div id="mission" hidden><b id="chapter"></b><span id="objective"></span></div>
+    <div id="call" role="status" hidden></div>
+    <div id="witness" role="status" hidden></div>
+    <div id="weapon" hidden></div>
+    <div id="aim" hidden></div>
+    <span id="alert" hidden></span>
+    <span id="action" hidden></span>
+    <span id="edge" hidden>Edge of the map · Turn back or press 1</span>
+    <div id="tips"><span><kbd>WASD</kbd> Walk</span><span><kbd>7</kbd> Victoria</span><span><kbd>O</kbd> Landmark view</span><span><kbd>L</kbd> Raj</span><span><kbd>X</kbd> Velvet Lane 21+</span></div>
+    <button id="open-map" aria-label="Map and jobs" aria-expanded="false" aria-controls="journey" title="Pause, map and jobs (K)">
+      <canvas id="radar" width="320" height="205"></canvas><span><b>K</b> Map &amp; jobs</span>
+      <strong id="target" hidden></strong>
+    </button>
+    <section id="journey" role="dialog" aria-modal="true" aria-label="Game paused" hidden>
+      <div class="spread">
+        <div class="atlas"><canvas id="chart" width="1100" height="1100" aria-label="District map, north up. Click near a landmark to mark it."></canvas>
+          <div class="zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="locate">Find me</button><button id="overview">Full map</button></div>
+        </div>
+        <div class="choices">
+          <h2>কলকাতা &nbsp; / &nbsp; Paused</h2>
+          <h3>Local jobs</h3><p id="balance"></p>
+          <div id="jobs"></div>
+          <p id="itinerary" aria-live="polite"></p>
+          <div class="pair"><button id="cancel-job" hidden>Clear destination</button><button id="go-now" hidden>Fast travel</button></div>
+          <div class="pair"><button id="save">Save</button><button id="resume-save">Load</button></div>
+          <button id="resume">Resume</button>
+        </div>
+      </div>
+    </section>
+    <a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
